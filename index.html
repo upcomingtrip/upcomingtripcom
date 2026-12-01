@@ -1,8 +1,110 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>www.UpcomingTrip.com Coming soon</title></head>
-<body style="font-family:sans-serif;text-align:center;margin-top:20vh">
-  <h1>Coming soon</h1>
-  <p>www.UpcomingTrip.com website is being rebuilt. Check back shortly.</p>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>upcomingtrip.com | Back soon</title>
+  <meta name="description" content="upcomingtrip.com is being rebuilt. Check back soon.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✈️%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #2b1307;
+      --orange: #ff7a2b;
+      --peach: #ffb27a;
+      --blush: #fff3e8;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--white) 0%, var(--blush) 32%, var(--peach) 68%, var(--orange) 100%);
+      background-attachment: fixed;
+      min-height: 100svh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* The one memorable thing: a sun rising in the corner */
+    .sun {
+      position: fixed;
+      right: -18vmin;
+      bottom: -26vmin;
+      width: 78vmin;
+      height: 78vmin;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, #fff 0%, rgba(255, 255, 255, 0.85) 38%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+      animation: rise 2.4s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(40%); opacity: 0; }
+      to   { transform: translateY(0);   opacity: 1; }
+    }
+
+    .page {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    main { padding: 2rem 0; }
+
+    h1 {
+      font-size: clamp(2.8rem, 9vw, 7rem);
+      line-height: 1.02;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      max-width: 11ch;
+    }
+
+    .lead {
+      margin-top: 1.5rem;
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      line-height: 1.5;
+      max-width: 32ch;
+    }
+
+    footer {
+      font-size: 0.95rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sun { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sun" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="brand">upcomingtrip.com</header>
+
+    <main>
+      <h1>The next trip is on its way.</h1>
+      <p class="lead">We’re rebuilding this site. Check back soon.</p>
+    </main>
+
+    <footer>© 2026 upcomingtrip.com</footer>
+  </div>
 </body>
 </html>
