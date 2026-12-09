@@ -1,0 +1,59 @@
+---
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <!-- Analytics snippet goes here (one place, every page) -->
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="/">upcomingtrip<span>.com</span></a>
+    </header>
+    <main><slot /></main>
+    <footer class="foot">
+      <p>Some links on this site are affiliate links. If you book through them we may earn a commission, at no extra cost to you.</p>
+      <p>© 2026 upcomingtrip.com</p>
+    </footer>
+  </body>
+</html>
+<style is:global>
+  :root { --ink:#2a140a; --muted:#7a5c48; --orange:#f08a4b; --deep:#c84e12; --peach:#fdebdd; --line:#f0d9c6; }
+  * { box-sizing: border-box; }
+  html { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+  body { margin: 0; }
+  a { color: var(--deep); }
+  a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .bar, main, .foot { width: min(100% - 2rem, 46rem); margin-inline: auto; }
+  .bar { padding: 1.25rem 0; }
+  .brand { font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+  .brand span { color: var(--deep); }
+  h1 { font-size: clamp(2.4rem, 8vw, 4.2rem); line-height: 1.02; letter-spacing: -0.03em; margin: 2rem 0 1rem; }
+  h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin: 2.6rem 0 0.8rem; }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 36rem; }
+  .picks { list-style: none; padding: 0; margin: 0; counter-reset: pick; }
+  .picks li { counter-increment: pick; padding: 0.9rem 0 0.9rem 3rem; border-top: 1px solid var(--line); position: relative; }
+  .picks li::before { content: counter(pick); position: absolute; left: 0; top: 0.8rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .picks strong { display: block; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; background: var(--peach); padding: 1.1rem 1.25rem; border-radius: 10px; margin: 1.5rem 0; }
+  .facts dt { font-size: 0.85rem; color: var(--muted); }
+  .facts dd { margin: 0.15rem 0 0; font-weight: 600; }
+  .cities { list-style: none; padding: 0; margin: 2rem 0; }
+  .cities a { display: flex; justify-content: space-between; padding: 1rem 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); font-size: 1.3rem; font-weight: 600; }
+  .cities a:hover { color: var(--deep); }
+  .cities small { font-weight: 400; color: var(--muted); font-size: 1rem; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .foot { margin-top: 4rem; padding: 1.5rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>

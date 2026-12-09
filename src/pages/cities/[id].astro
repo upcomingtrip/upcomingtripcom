@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const cities = await getCollection('cities');
+  return cities.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const sections = [
+  { title: 'Top 3 months to visit', items: d.months },
+  { title: 'Top 3 areas to stay', items: d.zones },
+  { title: 'Top 3 things to see', items: d.sights },
+];
+---
+<Base title={`${d.name} travel guide: best months, where to stay, what to see`} description={`${d.name}, ${d.country}: the top 3 months to visit, the top 3 areas to stay and the top 3 things to see. ${d.tagline}`}>
+  <h1>{d.name}</h1>
+  <p class="lead">{d.tagline}</p>
+  <dl class="facts">
+    <div><dt>Days needed</dt><dd>{d.quickFacts.daysNeeded}</dd></div>
+    <div><dt>Daily budget</dt><dd>{d.quickFacts.dailyBudget}</dd></div>
+    <div><dt>Getting there</dt><dd>{d.quickFacts.gettingThere}</dd></div>
+  </dl>
+  {sections.map((s) => (
+    <section>
+      <h2>{s.title}</h2>
+      <ol class="picks">
+        {s.items.map((i) => (<li><strong>{i.name}</strong>{i.why}</li>))}
+      </ol>
+      <!-- Affiliate slot for this section (hotels / tours) goes here -->
+    </section>
+  ))}
+  {d.alsoWorthIt && <p><strong>Also worth it:</strong> {d.alsoWorthIt}</p>}
+  <h2>Our note</h2>
+  <div><Content /></div>
+  <!-- Newsletter signup goes here -->
+  <p class="meta">Last updated: {d.lastUpdated}</p>
+</Base>

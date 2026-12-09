@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const cities = (await getCollection('cities')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+<Base title="UpcomingTrip: when to go, where to stay, what to see" description="Short city guides with the top 3 months to visit, the top 3 areas to stay and the top 3 things to see.">
+  <h1>When to go, where to stay, what to see.</h1>
+  <p class="lead">One short guide per city. Three months, three areas and three sights, each with a reason.</p>
+  <ul class="cities">
+    {cities.map((c) => (
+      <li><a href={`/cities/${c.id}/`}>{c.data.name} <small>{c.data.country}</small></a></li>
+    ))}
+  </ul>
+</Base>
